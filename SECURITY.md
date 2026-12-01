@@ -12,6 +12,12 @@ Use GitHub's private vulnerability reporting instead: open the **Security** tab 
 
 ## What matters here
 
-- The app ships a helper service that can run with **root** rights on a rooted TV (after elevation through the Homebrew Channel). It can restart or power off the TV, change system settings, install or remove a copy of the app under another application ID, and keep an init script in place. A flaw that lets another app, another device on the network or untrusted input drive those calls is in scope.
-- The Makefile and `tools/install.sh` reach a rooted TV over ssh with the default password of the webosbrew root image (`alpine`), which is a public default of that image and not a secret of this project. Change that password on your TV if it is reachable from a network you do not trust.
-- Device profiles (TV addresses, keys, passwords) are kept in a Docker volume on your machine and are never part of the repository. Do not commit them or paste them into issues.
+- On a rooted TV the app asks the Homebrew Channel to run commands as root when the TV refuses the
+  app itself: `luna-send` with the panel's requests (screen, sound, Bluetooth, power, system), and
+  `pkg/scripts/clone.sh <id>` for Switch app ID, which packs and installs a copy of the app. A flaw
+  that lets another app, another device on the network or untrusted input (an app id, a device name,
+  a value read from the TV) drive those commands is in scope.
+- The Makefile reaches a rooted TV over ssh as root, with your keys or `TV_PASS` (handed to sshpass
+  through the environment). The default password of the webosbrew root image (`alpine`) is a public
+  default of that image, not a secret of this project. Change it on your TV if it is reachable from a
+  network you do not trust.

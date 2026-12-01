@@ -1,0 +1,20 @@
+[package]
+name = "webocu-settings"
+version = "0.4.1"
+edition = "2021"
+license = "MIT"
+description = "WebOCU Settings: an overlay settings panel for webOS TV (Rust + SDL2)."
+publish = false
+
+[dependencies]
+libc = "0.2"
+serde_json = "1"
+png = "0.17"
+ab_glyph = "0.2"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true

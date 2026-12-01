@@ -1,34 +1,32 @@
 # Third-party notices
 
-## What the package contains
+WebOCU Settings is MIT-licensed (see LICENSE). The package and the binary also carry:
 
-The application package (`webocu.settings_<version>_all.ipk`) is built from the `source/` directory of this repository. It is plain HTML, CSS and JavaScript plus a Node.js helper service, written for this project and distributed under the [MIT License](LICENSE). No third-party library, font, binary or script is bundled in it. The only third-party material in it is the artwork of two icons, listed next.
+| Component | Licence | Where |
+|---|---|---|
+| [SDL-webOS](https://github.com/webosbrew/SDL-webOS) 2.30.12 (`release-2.30.12-webos.6`), SDL 2 with webOS support, plus `tools/sdl-webos-dock.patch` (WebOCU Dock's) | zlib | `lib/libSDL2-2.0.so.0` |
+| [png](https://crates.io/crates/png) and its dependencies (fdeflate, flate2, miniz_oxide, crc32fast, adler2, bitflags, simd-adler32) | MIT or Apache-2.0 | linked into the binary |
+| [ab_glyph](https://crates.io/crates/ab_glyph) (with ab_glyph_rasterizer, owned_ttf_parser, ttf-parser) | Apache-2.0 / MIT or Apache-2.0 | linked into the binary |
+| [serde_json](https://crates.io/crates/serde_json), [libc](https://crates.io/crates/libc) | MIT or Apache-2.0 | linked into the binary |
+| The section glyphs `assets/svg/icon-*.svg` ([Lucide](https://lucide.dev) icons), rendered into `assets/icon-*.png` | ISC | linked into the binary; `licenses/lucide-LICENSE.txt` |
+| The background pictures `assets/{pane,rail}-{dark,light}.png` and the app icons | MIT (WebOCU Settings' own, as 0.3 shipped them) | linked into the binary / the package |
 
-## Icons
+Not shipped: the TV's own libraries (libhelpers, Wayland, EGL/GLES, glibc) and fonts (LG Smart UI)
+are used from the TV at run time.
 
-Two icons are adapted from [Lucide](https://lucide.dev/) (ISC License; portions © Cole Bemis, from Feather, MIT):
+SDL's licence (zlib):
 
-| Icon | Where | Adapted from |
-| --- | --- | --- |
-| Eco section | [`source/img/icon-eco.svg`](source/img/icon-eco.svg) | `leaf` (redrawn) |
-| Fallback icon, shown while an icon is not loaded | `ICON_FALLBACK` in [`source/js/settings.js`](source/js/settings.js) | `circle-help` (redrawn) |
+> This software is provided 'as-is', without any express or implied warranty. In no event will the
+> authors be held liable for any damages arising from the use of this software.
+>
+> Permission is granted to anyone to use this software for any purpose, including commercial
+> applications, and to alter it and redistribute it freely, subject to the following restrictions:
+>
+> 1. The origin of this software must not be misrepresented; you must not claim that you wrote the
+>    original software. If you use this software in a product, an acknowledgment in the product
+>    documentation would be appreciated but is not required.
+> 2. Altered source versions must be plainly marked as such, and must not be misrepresented as being
+>    the original software.
+> 3. This notice may not be removed or altered from any source distribution.
 
-The text of the ISC License is in [`source/licenses/lucide-LICENSE.txt`](source/licenses/lucide-LICENSE.txt) and travels inside the package. The other section icons in [`source/img/`](source/img) are drawn for this project.
-
-## Tools used to build and check it (not part of the package)
-
-| Tool | Used for | License |
-| --- | --- | --- |
-| [webOS TV CLI](https://github.com/webos-tools/cli) (`@webos-tools/cli`, the `ares-*` commands) | packaging and installing the `.ipk` | Apache-2.0 |
-| [Node.js](https://nodejs.org/) (`node:20-alpine`), [Python](https://www.python.org/) (`python:3.12-alpine`), Chromium (`zenika/alpine-chrome`) | linting, the dev server, the headless smoke test, run in Docker images | their own licenses |
-
-These tools are downloaded by Docker when you run `make`; their files are not copied into this repository or into the package.
-
-## Software the app talks to, but does not include
-
-- [Homebrew Channel](https://github.com/webosbrew/webos-homebrew-channel) by the webosbrew project: on a rooted TV the app asks it to elevate the helper service. It is installed separately by the user.
-- luna-service and the other services of webOS TV, which belong to the TV firmware.
-
-## Trademarks
-
-webOS and LG are trademarks of their respective owners. This project is not affiliated with or endorsed by LG Electronics.
+The altered SDL source is marked: the patch's changes carry "WebOCU Dock" comments.

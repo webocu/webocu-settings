@@ -1,0 +1,94 @@
+diff --git a/src/core/webos/SDL_webos_init.c b/src/core/webos/SDL_webos_init.c
+index b640d92..2b27b71 100644
+--- a/src/core/webos/SDL_webos_init.c
++++ b/src/core/webos/SDL_webos_init.c
+@@ -19,6 +19,17 @@ static SDL_webOSPowerState s_powerState = SDL_WEBOS_POWER_STATE_UNKNOWN;
+ static int getNativeLifeCycleInterfaceVersion(const char *appId);
+ 
+ static SDL_bool registerApp(const char *appId, int interfaceVersion);
++/* WebOCU Dock: tell the app about a relaunch. SDL_RaiseWindow alone does nothing to a hidden
++ * window and sends no event, so the app gets an SDL_USEREVENT with code 'RLNC' and shows itself. */
++static void WebOCU_PushRelaunch(void)
++{
++    SDL_Event event;
++    SDL_zero(event);
++    event.type = SDL_USEREVENT;
++    event.user.code = 0x524C4E43; /* 'RLNC' */
++    SDL_PushEvent(&event);
++}
++
+ static int lifecycleCallbackVersion1(LSHandle *sh, LSMessage *reply, HContext *ctx);
+ static int lifecycleCallbackVersion2(LSHandle *sh, LSMessage *reply, HContext *ctx);
+ 
+@@ -207,6 +218,7 @@ static int lifecycleCallbackVersion1(LSHandle *sh, LSMessage *reply, HContext *c
+                 if (device->windows) {
+                     SDL_RaiseWindow(device->windows);
+                 }
++                WebOCU_PushRelaunch();
+             }
+         }
+     }
+@@ -230,6 +242,7 @@ static int lifecycleCallbackVersion2(LSHandle *sh, LSMessage *reply, HContext *c
+                 if (device->windows) {
+                     SDL_RaiseWindow(device->windows);
+                 }
++                WebOCU_PushRelaunch();
+             } else if (SDL_strncmp(message_buf.m_str, "close", message_buf.m_len) == 0) {
+                 SDL_SendQuit();
+             }
+diff --git a/src/video/wayland/SDL_waylandwebos.c b/src/video/wayland/SDL_waylandwebos.c
+index f429008..530ae68 100644
+--- a/src/video/wayland/SDL_waylandwebos.c
++++ b/src/video/wayland/SDL_waylandwebos.c
+@@ -176,6 +176,12 @@ int WaylandWebOS_SetupSurface(_THIS, SDL_WindowData *data)
+             wl_webos_shell_surface_set_property(data->shell_surface.webos.webos, "_WEBOS_WINDOW_CLASS", hintValue);
+         }
+     }
++    /* WebOCU Dock: the window type the compositor gives the surface (_WEBOS_WINDOW_TYPE_CARD,
++     * _WEBOS_WINDOW_TYPE_POPUP, _WEBOS_WINDOW_TYPE_OVERLAY, ...), as the web app manager sets it from
++     * appinfo.json's defaultWindowType. Unset leaves the compositor's default (a card). */
++    if ((hintValue = SDL_GetHint("SDL_WEBOS_WINDOW_TYPE")) != NULL && *hintValue != '\0') {
++        wl_webos_shell_surface_set_property(data->shell_surface.webos.webos, "_WEBOS_WINDOW_TYPE", hintValue);
++    }
+     wl_webos_shell_surface_set_property(data->shell_surface.webos.webos, "_WEBOS_ACCESS_POLICY_FORCESTRETCH", "true");
+     return 0;
+ }
+diff --git a/src/video/wayland/SDL_waylandwindow.c b/src/video/wayland/SDL_waylandwindow.c
+index 918a1ef..7f14292 100644
+--- a/src/video/wayland/SDL_waylandwindow.c
++++ b/src/video/wayland/SDL_waylandwindow.c
+@@ -1351,6 +1351,20 @@ void Wayland_ShowWindow(_THIS, SDL_Window *window)
+     }
+ #ifdef SDL_VIDEO_DRIVER_WAYLAND_WEBOS
+     else if (c->shell.wl) {
++        /* WebOCU Dock: Wayland_HideWindow destroys the webOS shell surfaces, and only
++         * Wayland_CreateWindow makes them, so a window shown again called them through NULL and
++         * crashed (wl_proxy_marshal). Make them again, as a new window does. */
++        if (data->shell_surface.webos.wl == NULL) {
++            data->shell_surface.webos.wl = wl_shell_get_shell_surface(c->shell.wl, data->surface);
++            wl_shell_surface_set_class(data->shell_surface.webos.wl, c->classname);
++        }
++        if (c->shell.webos && data->shell_surface.webos.webos == NULL) {
++            data->shell_surface.webos.webos = wl_webos_shell_get_shell_surface(c->shell.webos, data->surface);
++            wl_webos_shell_surface_set_user_data(data->shell_surface.webos.webos, data);
++            /* As a new window's: the compositor's first state brings the app to the foreground. */
++            data->webos_shell_state = 0;
++            WaylandWebOS_SetupSurface(_this, data);
++        }
+         if (window->flags & SDL_WINDOW_FULLSCREEN) {
+             wl_shell_surface_set_fullscreen(data->shell_surface.webos.wl, WL_SHELL_SURFACE_FULLSCREEN_METHOD_DEFAULT, 0, NULL);
+         } else {
+@@ -1939,6 +1953,13 @@ void Wayland_MinimizeWindow(_THIS, SDL_Window *window)
+         }
+         xdg_toplevel_set_minimized(wind->shell_surface.xdg.roleobj.toplevel);
+     }
++#ifdef SDL_VIDEO_DRIVER_WAYLAND_WEBOS
++    /* WebOCU Dock: ask the webOS compositor to minimise the window, which sends the app to the
++     * background the way the remote's Home does. */
++    else if (wind->shell_surface.webos.webos) {
++        wl_webos_shell_surface_set_state(wind->shell_surface.webos.webos, WL_WEBOS_SHELL_SURFACE_STATE_MINIMIZED);
++    }
++#endif /* SDL_VIDEO_DRIVER_WAYLAND_WEBOS */
+ 
+     WAYLAND_wl_display_flush(viddata->display);
+ }
