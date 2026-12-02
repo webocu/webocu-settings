@@ -1,0 +1,276 @@
+key	en	ru	de	es	fr	pl	sr	uk
+app.title	WebOCU Settings	WebOCU Settings	WebOCU Settings	WebOCU Settings	WebOCU Settings	WebOCU Settings	WebOCU Settings	WebOCU Settings
+section.screen	Screen	Экран	Bildschirm	Pantalla	Écran	Ekran	Екран	Екран
+section.screen.short	Screen	Экран	Bild	Pantalla	Écran	Ekran	Екран	Екран
+section.screen.sub	Panel power and energy options	Питание панели и энергосбережение	Bildschirm und Energieoptionen	Pantalla y opciones de energía	Écran et options d'énergie	Ekran i opcje energii	Екран и опције енергије	Екран і параметри енергії
+section.sound	Sound	Звук	Ton	Sonido	Son	Dźwięk	Звук	Звук
+section.sound.short	Sound	Звук	Ton	Sonido	Son	Dźwięk	Звук	Звук
+section.sound.sub	Audio output	Вывод звука	Audioausgabe	Salida de audio	Sortie audio	Wyjście audio	Аудио излаз	Вивід звуку
+section.bluetooth	Bluetooth	Bluetooth	Bluetooth	Bluetooth	Bluetooth	Bluetooth	Bluetooth	Bluetooth
+section.bluetooth.short	Bluetooth	Bluetooth	Bluetooth	Bluetooth	Bluetooth	Bluetooth	Bluetooth	Bluetooth
+section.bluetooth.sub	Bluetooth audio devices	Аудиоустройства Bluetooth	Bluetooth audio devices	Bluetooth audio devices	Bluetooth audio devices	Bluetooth audio devices	Bluetooth audio devices	Bluetooth audio devices
+section.power	Power	Питание	Ein/Aus	Encendido	Marche/Arrêt	Zasilanie	Напајање	Живлення
+section.power.short	Power	Питание	Ein/Aus	Apagado	Arrêt	Zasilanie	Напајање	Живлення
+section.power.sub	Device power	Питание устройства	Gerätestrom	Energía del dispositivo	Alimentation de l'appareil	Zasilanie urządzenia	Напајање уређаја	Живлення пристрою
+section.system	System	Система	System	Sistema	Système	System	Систем	Система
+section.system.short	System	Система	System	Sistema	Système	System	Систем	Система
+section.system.sub	Device information	Данные устройства	Geräteinformationen	Información del dispositivo	Informations de l'appareil	Informacje o urządzeniu	Подаци о уређају	Дані пристрою
+section.tweaks	Tweaks	Твики	Tweaks	Ajustes avanzados	Réglages avancés	Ustawienia zaawansowane	Подешавања	Налаштування
+section.tweaks.short	Tweaks	Твики	Tweaks	Avanzado	Avancé	Zaawans.	Твикови	Твіки
+section.tweaks.sub	Root settings	Параметры, требующие root	Root-Einstellungen	Configuración root	Paramètres root	Ustawienia root	Root параметри	Параметри root
+section.eco	Eco	Eco	Eco	Eco	Eco	Eco	Eco	Eco
+section.eco.short	Eco	Eco	Eco	Eco	Eco	Eco	Eco	Eco
+section.eco.sub	Energy consumption	Потребление энергии	Energieverbrauch	Consumo de energía	Consommation d'énergie	Zużycie energii	Потрошња енергије	Споживання енергії
+section.app	Settings widget	Виджет настроек	Einstellungs-Widget	Widget de ajustes	Widget de réglages	Widżet ustawień	Виџет подешавања	Віджет налаштувань
+section.app.short	Settings	Свойства	App	App	Appli	Aplikacja	Апликација	Застосунок
+section.app.sub	Settings of WebOCU utility	Настройки утилиты WebOCU	Einstellungen von WebOCU	Ajustes de WebOCU	Réglages de WebOCU	Ustawienia WebOCU	Подешавања WebOCU	Налаштування WebOCU
+screen.energySaving	Energy saving	Экономия энергии	Energiesparen	Ahorro de energía	Économie d'énergie	Oszczędzanie energii	Штедња енергије	Енергозбереження
+screen.energySaving.hint	Backlight limit set by the TV itself	Ограничение подсветки телевизором	Begrenzung der Hintergrundbeleuchtung durch den Fernseher	Límite de retroiluminación que fija el televisor	Limite du rétroéclairage fixée par le téléviseur	Ograniczenie podświetlenia ustawiane przez telewizor	Ограничење осветљења које поставља телевизор	Обмеження підсвітлення, яке задає телевізор
+energy.auto	Auto	Авто	Auto	Automático	Auto	Auto	Аутоматски	Авто
+energy.off	Off	Выкл	Aus	Apagado	Désactivé	Wyłączone	Искључено	Вимкнено
+energy.min	Minimum	Минимум	Minimum	Mínimo	Minimum	Minimalne	Минимум	Мінімум
+energy.med	Medium	Средне	Mittel	Medio	Moyen	Średnie	Средње	Середнє
+energy.max	Maximum	Максимум	Maximum	Máximo	Maximum	Maksymalne	Максимум	Максимум
+screen.turnOff	Turn screen off	Выключить экран	Bildschirm ausschalten	Apagar la pantalla	Éteindre l'écran	Wyłącz ekran	Искључи екран	Вимкнути екран
+screen.turnOff.hint	Sound will keep playing, any key wakes it	Звук продолжит играть, любая кнопка включит экран	Ton wird weiterlaufen, jede Taste weckt ihn	El sonido seguirá, cualquier tecla la despierta	Le son continuera, une touche le réveille	Dźwięk będzie grał dalej, dowolny klawisz budzi ekran	Звук ће се и даље чути, било који тастер буди екран	Звук продовжить грати, будь-яка кнопка будить екран
+screen.turnOn	Turn screen on	Включить экран	Bildschirm einschalten	Encender la pantalla	Allumer l'écran	Włącz ekran	Укључи екран	Увімкнути екран
+sound.output	Sound output	Вывод звука	Tonausgang	Salida de sonido	Sortie audio	Wyjście dźwięku	Излаз звука	Вихід звуку
+sound.output.hint	Bluetooth and ARC need a connected device	Bluetooth и ARC — нужно устройство	Bluetooth und ARC brauchen ein verbundenes Gerät	Bluetooth y ARC necesitan un dispositivo conectado	Bluetooth et ARC exigent un appareil connecté	Bluetooth i ARC wymagają podłączonego urządzenia	Bluetooth и ARC захтевају повезани уређај	Bluetooth і ARC потребують підключеного пристрою
+output.tv	TV speaker	ТВ	TV-Lautsprecher	Altavoces del TV	Haut-parleurs TV	Głośniki telewizora	Звучници телевизора	Гучномовці ТВ
+output.bt	Bluetooth	Bluetooth	Bluetooth	Bluetooth	Bluetooth	Bluetooth	Bluetooth	Bluetooth
+output.arc	HDMI ARC	HDMI ARC	HDMI ARC	HDMI ARC	HDMI ARC	HDMI ARC	HDMI ARC	HDMI ARC
+output.optical	Optical	Оптический	Optisch	Óptica	Optique	Optyczne	Оптички	Оптичний
+sound.bt	Bluetooth devices	Устройства Bluetooth	Bluetooth-Geräte	Dispositivos Bluetooth	Appareils Bluetooth	Urządzenia Bluetooth	Bluetooth уређаји	Пристрої Bluetooth
+sound.bt.hint	Connect one of the already paired audio devices	Подключение уже сопряжённых аудиоустройств	Ein schon gekoppeltes Audiogerät verbinden	Conectar un dispositivo de audio ya emparejado	Connecter un appareil audio déjà appairé	Połączyć już sparowane urządzenie audio	Повежи већ упарени аудио уређај	Підключити вже спарений аудіопристрій
+bluetooth.devices	Devices	Устройства	Devices	Devices	Devices	Devices	Devices	Devices
+bluetooth.devices.hint	Paired audio devices	Сопряжённые аудиоустройства	Paired audio devices	Paired audio devices	Paired audio devices	Paired audio devices	Paired audio devices	Paired audio devices
+bt.title	Bluetooth devices	Устройства Bluetooth	Bluetooth-Geräte	Dispositivos Bluetooth	Appareils Bluetooth	Urządzenia Bluetooth	Bluetooth уређаји	Пристрої Bluetooth
+bt.sub	Pairing new devices is done in the TV settings	Сопряжение новых устройств — в настройках телевизора	Neue Geräte werden in den TV-Einstellungen gekoppelt	El emparejamiento se hace en los ajustes del televisor	L'appairage se fait dans les réglages du téléviseur	Parowanie nowych urządzeń robi się w ustawieniach telewizora	Нови уређаји се упарују у подешавањима телевизора	Нові пристрої спарюються в налаштуваннях телевізора
+bt.refresh	Refresh device list	Обновить список устройств	Geräteliste aktualisieren	Actualizar la lista	Actualiser la liste	Odśwież listę urządzeń	Освежи листу уређаја	Оновити список
+bt.refresh.hint	Ask the adapter again	Опросить адаптер заново	Den Adapter noch einmal fragen	Preguntar otra vez al adaptador	Interroger l'adaptateur à nouveau	Zapytać adapter jeszcze raz	Питај адаптер поново	Запитати адаптер ще раз
+bt.devices	Paired devices	Сопряжённые устройства	Gekoppelte Geräte	Dispositivos emparejados	Appareils appairés	Sparowane urządzenia	Упарени уређаји	Спарені пристрої
+bt.loading	Reading the device list…	Читаю список устройств…	Geräteliste wird gelesen…	Leyendo la lista de dispositivos…	Lecture de la liste…	Wczytywanie listy urządzeń…	Читање листе уређаја…	Читання списку пристроїв…
+bt.empty	No paired audio device. Add a device in TV settings and refresh this list.	Сопряжённых аудиоустройств нет. Добавьте устройство в настройках телевизора и обновите список.	Kein gekoppeltes Audiogerät. Fügen Sie ein Gerät in den TV-Einstellungen hinzu und aktualisieren Sie diese Liste.	Ningún dispositivo de audio emparejado. Agregue un dispositivo en los ajustes del televisor y actualice esta lista.	Aucun appareil audio appairé. Ajoutez un appareil dans les réglages du téléviseur et actualisez cette liste.	Brak sparowanego urządzenia audio. Dodaj urządzenie w ustawieniach telewizora i odśwież tę listę.	Нема упареног аудио уређаја. Додајте уређај у подешавањима телевизора и освежите ову листу.	Немає спареного аудіопристрою. Додайте пристрій у налаштуваннях телевізора й оновіть цей список.
+bt.failed	The device list could not be read. On this firmware it may need root privileges.	Не удалось прочитать список устройств. На этой прошивке для него могут быть нужны права root.	Die Geräteliste konnte nicht gelesen werden. Auf dieser Firmware braucht das vielleicht Root-Rechte.	No se pudo leer la lista de dispositivos. En este firmware puede requerir privilegios root.	La liste des appareils n'a pas pu être lue. Sur ce micrologiciel, cela demande peut-être des privilèges root.	Nie udało się wczytać listy urządzeń. Na tym oprogramowaniu może to wymagać uprawnień root.	Листа уређаја није могла да се прочита. На овом фирмверу то можда захтева root привилегије.	Не вдалося прочитати список пристроїв. На цій прошивці для цього можуть бути потрібні права root.
+bt.unnamed	Audio device	Аудиоустройство	Audiogerät	Dispositivo de audio	Appareil audio	Urządzenie audio	Аудио уређај	Аудіопристрій
+bt.connected	connected	подключено	verbunden	conectado	connecté	połączone	повезан	підключено
+bt.paired	paired	сопряжено	gekoppelt	emparejado	appairé	sparowane	упарен	спарено
+bt.hint.connect	OK — connect this device	OK — подключить устройство	OK — dieses Gerät verbinden	OK — conectar este dispositivo	OK — connecter cet appareil	OK — połącz to urządzenie	OK — повежи овај уређај	OK — підключити цей пристрій
+bt.hint.disconnect	OK — disconnect this device	OK — отключить устройство	OK — dieses Gerät trennen	OK — desconectar este dispositivo	OK — déconnecter cet appareil	OK — rozłącz to urządzenie	OK — прекини везу с овим уређајем	OK — відключити цей пристрій
+power.restart	Restart TV	Рестарт	Fernseher neu starten	Reiniciar el televisor	Redémarrer le téléviseur	Uruchom telewizor ponownie	Поново покрени телевизор	Перезапустити телевізор
+power.restart.hint	The TV reboots right away	Телевизор перезагрузится сразу	Der Fernseher startet sofort neu	El televisor se reinicia de inmediato	Le téléviseur redémarre aussitôt	Telewizor uruchamia się ponownie od razu	Телевизор се поново покреће одмах	Телевізор перезапускається відразу
+power.off	Turn TV off	Выключение	Fernseher ausschalten	Apagar el televisor	Éteindre le téléviseur	Wyłącz telewizor	Искључи телевизор	Вимкнути телевізор
+power.off.hint	Standby, same as the remote power button	Переход в standby, как кнопкой пульта	Standby, wie die Ein/Aus-Taste der Fernbedienung	Espera, igual que el botón del mando	Veille, comme la touche marche/arrêt de la télécommande	Czuwanie, tak jak przycisk zasilania na pilocie	Стање чекања, исто као тастер напајања на даљинском	Очікування, як кнопка живлення на пульті
+power.confirmRestart	Restart the TV now?	Перезагрузить телевизор?	Den Fernseher jetzt neu starten?	¿Reiniciar el televisor ahora?	Redémarrer le téléviseur maintenant ?	Uruchomić telewizor ponownie teraz?	Поново покренути телевизор сада?	Перезапустити телевізор зараз?
+power.confirmOff	Turn the TV off now?	Выключить телевизор?	Den Fernseher jetzt ausschalten?	¿Apagar el televisor ahora?	Éteindre le téléviseur maintenant ?	Wyłączyć telewizor teraz?	Искључити телевизор сада?	Вимкнути телевізор зараз?
+system.os	Operating system	Операционная система	Betriebssystem	Sistema operativo	Système d'exploitation	System operacyjny	Оперативни систем	Операційна система
+system.device	Device	Об устройстве	Gerät	Dispositivo	Appareil	Urządzenie	Уређај	Пристрій
+system.network	Network	Сеть	Netzwerk	Red	Réseau	Sieć	Мрежа	Мережа
+system.storage	Storage	Накопитель	Speicher	Almacenamiento	Stockage	Pamięć	Складиште	Сховище
+app.language	Language	Язык интерфейса	Sprache	Idioma	Langue	Język	Језик	Мова
+app.language.hint	Language of WebOCU Settings; by default the TV's language	Язык WebOCU Settings; по умолчанию язык телевизора	Sprache von WebOCU Settings; als Vorgabe die Sprache des Fernsehers	Idioma de WebOCU Settings; por defecto, el idioma del televisor	Langue de WebOCU Settings ; par défaut, celle du téléviseur	Język WebOCU Settings; domyślnie język telewizora	Језик WebOCU Settings; подразумевано језик телевизора	Мова WebOCU Settings; типово мова телевізора
+lang.en	English	English	English	English	English	English	English	English
+lang.ru	Русский	Русский	Русский	Русский	Русский	Русский	Русский	Русский
+lang.de	Deutsch	Deutsch	Deutsch	Deutsch	Deutsch	Deutsch	Deutsch	Deutsch
+lang.fr	Français	Français	Français	Français	Français	Français	Français	Français
+lang.es	Español	Español	Español	Español	Español	Español	Español	Español
+lang.pl	Polski	Polski	Polski	Polski	Polski	Polski	Polski	Polski
+lang.uk	Українська	Українська	Українська	Українська	Українська	Українська	Українська	Українська
+lang.sr	Српски	Српски	Српски	Српски	Српски	Српски	Српски	Српски
+app.darkMode	Dark mode	Тёмный режим	Dunkler Modus	Modo oscuro	Mode sombre	Tryb ciemny	Тамни режим	Темний режим
+app.darkMode.hint	Off — the light palette, on both contrast levels	Выключен — светлая палитра, в обычном и контрастном виде	Aus — die helle Palette, auf beiden Kontraststufen	Apagado — la paleta clara, en ambos niveles de contraste	Désactivé — la palette claire, aux deux niveaux de contraste	Wyłączony — jasna paleta, na obu poziomach kontrastu	Искључено — светла палета, на оба нивоа контраста	Вимкнено — світла палітра, на обох рівнях контрасту
+app.contrast	Contrast theme	Контрастная тема	Kontrastthema	Tema de contraste	Thème contrasté	Motyw kontrastowy	Контрастна тема	Контрастна тема
+app.contrast.hint	Plain black or plain white, selector in the accent colour	Чистый чёрный или белый, выделение цветом	Reines Schwarz oder reines Weiß, Auswahl in der Akzentfarbe	Negro puro o blanco puro, la selección en el color de acento	Noir pur ou blanc pur, la sélection dans la couleur d'accent	Czysta czerń albo czysta biel, zaznaczenie w kolorze akcentu	Чисто црна или чисто бела, избор у боји акцента	Чистий чорний або чистий білий, вибір у кольорі акценту
+app.accent	Accent colour	Цвет	Akzentfarbe	Color de acento	Couleur d'accent	Kolor akcentu	Боја акцента	Колір акценту
+app.accent.hint	Colour of the highlights: active section, switches, sliders	Цвет выделения: активный раздел, переключатели, ползунки	Farbe der Hervorhebungen: Abschnitt, Schalter, Regler	Color de las marcas: sección activa, interruptores, deslizadores	Couleur des marques : section active, interrupteurs, curseurs	Kolor wyróżnień: aktywna sekcja, przełączniki, suwaki	Боја ознака: активни одељак, прекидачи, клизачи	Колір позначок: активний розділ, перемикачі, повзунки
+accent.red	Red	Красный	Rot	Rojo	Rouge	Czerwony	Црвена	Червоний
+accent.orange	Orange	Оранжевый	Orange	Naranja	Orange	Pomarańczowy	Наранџаста	Оранжевий
+accent.amber	Amber	Янтарный	Bernstein	Ámbar	Ambre	Bursztynowy	Ћилибарска	Бурштиновий
+accent.yellow	Yellow	Жёлтый	Gelb	Amarillo	Jaune	Żółty	Жута	Жовтий
+accent.lime	Lime	Лаймовый	Limette	Lima	Citron vert	Limonkowy	Лимета	Лаймовий
+accent.green	Green	Зелёный	Grün	Verde	Vert	Zielony	Зелена	Зелений
+accent.emerald	Emerald	Изумрудный	Smaragd	Esmeralda	Émeraude	Szmaragdowy	Смарагдна	Смарагдовий
+accent.teal	Teal	Бирюзовый	Blaugrün	Verde azulado	Bleu-vert	Morski	Тиркизна	Бірюзовий
+accent.cyan	Cyan	Голубой	Cyan	Cian	Cyan	Cyjan	Цијан	Циан
+accent.azure	Azure	Лазурный	Azur	Azur	Azur	Lazurowy	Азурна	Небесний
+accent.blue	Blue	Синий	Blau	Azul	Bleu	Niebieski	Плава	Синій
+accent.violet	Violet	Фиолетовый	Violett	Violeta	Violet	Fioletowy	Виолетна	Фіолетовий
+accent.purple	Purple	Сиреневый	Purpur	Púrpura	Pourpre	Purpurowy	Пурпурна	Пурпуровий
+accent.orchid	Orchid	Лиловый	Orchidee	Orquídea	Orchidée	Orchidea	Орхидеја	Орхідея
+accent.magenta	Magenta	Пурпурный	Magenta	Magenta	Magenta	Magenta	Магента	Маджента
+accent.pink	Pink	Розовый	Pink	Rosa	Rose	Różowy	Роза	Рожевий
+accent.gray	Gray	Серый	Grau	Gris	Gris	Szary	Сива	Сірий
+accent.silver	Silver	Серебряный	Silber	Plateado	Argent	Srebrny	Сребрна	Срібний
+accent.slate	Slate	Сланцевый	Schiefer	Pizarra	Ardoise	Łupkowy	Шкриљац	Сланцевий
+accent.white	White	Белый	Weiß	Blanco	Blanc	Biały	Бела	Білий
+accent.black	Black	Чёрный	Schwarz	Negro	Noir	Czarny	Црна	Чорний
+accent.crimson	Crimson	Малиновый	Karmesinrot	Carmesí	Cramoisi	Karmazynowy	Гримизна	Малиновий
+accent.gold	Gold	Золотой	Gold	Dorado	Or	Złoty	Златна	Золотий
+accent.mint	Mint	Мятный	Minze	Menta	Menthe	Miętowy	Мента	
+accent.sky	Sky	Небесный	Himmelblau	Celeste	Ciel	Niebieski nieba	Небеска	Небесний
+accent.indigo	Indigo	Индиго	Indigo	Índigo	Indigo	Indygo	Индиго	Індиго
+accent.rose	Rose	Алый	Rose	Rosa oscuro	Rose foncé	Różany	Ружа	Червоно-рожевий
+accent.coral	Coral	Коралловый	Koralle	Coral	Corail	Koralowy	Корална	Кораловий
+app.theme	Theme	Тема	Design	Tema	Thème	Motyw	Тема	Тема
+app.theme.hint	Mode, contrast and accent colour	Режим, контраст и цвет акцента	Modus, Kontrast und Akzentfarbe	Modo, contraste y color de acento	Mode, contraste et couleur d'accent	Tryb, kontrast i kolor akcentu	Режим, контраст и боја акцента	Режим, контраст і колір акценту
+theme.title	Theme	Тема	Design	Tema	Thème	Motyw	Тема	Тема
+theme.sub	Mode, contrast and accent colour	Режим, контраст и цвет акцента	Modus, Kontrast und Akzentfarbe	Modo, contraste y color de acento	Mode, contraste et couleur d'accent	Tryb, kontrast i kolor akcentu	Режим, контраст и боја акцента	Режим, контраст і колір акценту
+app.background	Background	Фон	Hintergrund	Fondo	Arrière-plan	Tło	Позадина	Фон
+app.background.hint	Pictures behind the panel and its transparency	Картинки за панелью и её прозрачность	Bilder hinter dem Panel und seine Transparenz	Imágenes tras el panel y su transparencia	Images derrière le panneau et sa transparence	Obrazy za panelem i jego przezroczystość	Слике иза плоче и њена провидност	Зображення за панеллю та її прозорість
+background.title	Background	Фон	Hintergrund	Fondo	Arrière-plan	Tło	Позадина	Фон
+background.sub	Pictures behind the rows and the widgets, and how much of the video shows through	Картинки за строками и виджетами и сколько видео просвечивает	Bilder hinter den Zeilen und den Widgets und wie viel Video durchscheint	Imágenes tras las filas y los widgets, y cuánto vídeo se ve a través	Images derrière les lignes et les widgets, et part de vidéo visible	Obrazy za wierszami i widżetami oraz ile wideo prześwituje	Слике иза редова и виџета и колико видеа просијава	Зображення за рядками та віджетами і скільки відео просвічує
+app.panel	Panel	Панель	Panel	Panel	Panneau	Panel	Плоча	Панель
+app.panel.hint	Width, edge, height, offset and entrance of the panel	Ширина, край, высота, отступ и появление панели	Breite, Rand, Höhe, Abstand und Einblendung des Panels	Ancho, borde, altura, desplazamiento y entrada del panel	Largeur, bord, hauteur, décalage et apparition du panneau	Szerokość, krawędź, wysokość, odstęp i pojawianie się panelu	Ширина, ивица, висина, одмак и појављивање панела	Ширина, край, висота, відступ і поява панелі
+panel.title	Panel	Панель	Panel	Panel	Panneau	Panel	Плоча	Панель
+panel.sub	How wide and tall the panel is, which edge it stands on and how far below the top	Ширина и высота панели, у какого края она стоит и насколько опущена от верха	Wie breit und hoch das Panel ist, an welchem Rand es steht und wie weit unter dem oberen Rand	Qué ancho y alto tiene el panel, en qué borde está y a qué distancia del borde superior	Largeur et hauteur du panneau, le bord où il se place et sa distance du haut	Jak szeroki i wysoki jest panel, przy której krawędzi stoi i jak daleko od góry	Колико је панел широк и висок, уз коју ивицу стоји и колико је испод врха	Наскільки панель широка й висока, біля якого краю стоїть і наскільки опущена від верху
+app.bg	Main background image	Фон основной	Haupt-Hintergrundbild	Imagen de fondo principal	Image de fond principale	Główny obraz tła	Главна слика позадине	Основне фонове зображення
+app.bg.hint	How solid the picture behind the rows is; none at the left end	Насколько плотная картинка за строками; слева — без неё	Wie deckend das Bild hinter den Zeilen ist; links keines	Cuán densa es la imagen detrás de las filas; ninguna a la izquierda	Densité de l'image derrière les lignes ; aucune à gauche	Jak gęsty jest obraz za wierszami; z lewej żadnego	Колико је густа слика за редовима; лево ниједна	Наскільки щільне зображення за рядками; ліворуч — жодного
+app.bgRail	Widgets background image	Фон виджетов	Hintergrundbild der Widgets	Imagen de fondo de los widgets	Image de fond des widgets	Obraz tła widżetów	Слика позадине виџета	Фонове зображення віджетів
+app.bgRail.hint	The same for the icon rail, a picture and a slider of its own	То же для колонки с иконками: своя картинка и свой ползунок	Dasselbe für die Symbolleiste: eigenes Bild, eigener Regler	Lo mismo para la columna de iconos: su imagen y su control	La même chose pour la colonne d'icônes : son image, son curseur	To samo dla kolumny ikon: własny obraz i własny suwak	Исто за колону с иконама: своја слика и свој клизач	Те саме для колонки з піктограмами: власне зображення й повзунок
+app.transparency	Transparency	Прозрачность	Transparenz	Transparencia	Transparence	Przezroczystość	Провидност	Прозорість
+app.transparency.hint	How much of the video shows through the panel; none at the left end	Сколько видео просвечивает сквозь панель; слева — ничего	Wie viel Video durch das Panel scheint; links — nichts	Cuánto vídeo se ve a través del panel; a la izquierda, nada	Quelle part de la vidéo se voit à travers le panneau ; à gauche, aucune	Ile wideo prześwituje przez panel; po lewej — nic	Колико се видеа види кроз плочу; лево — ништа	Скільки відео видно крізь панель; ліворуч — нічого
+app.width	Panel width	Ширина панели	Fensterbreite	Ancho del panel	Largeur du panneau	Szerokość panelu	Ширина панела	Ширина панелі
+app.width.hint	How much of the screen the panel takes	Сколько экрана занимает панель	Wie viel Bildschirm das Panel einnimmt	Cuánta pantalla ocupa el panel	Quelle part de l'écran occupe le panneau	Ile ekranu zajmuje panel	Колико екрана заузима панел	Скільки екрана займає панель
+app.side	Panel on the left	Панель слева	Fenster links	Panel a la izquierda	Panneau à gauche	Panel po lewej	Панел лево	Панель ліворуч
+app.side.hint	Show the panel on the left edge (off: right edge)	Показывать панель слева (выкл: справа)	Fenster links anzeigen (aus: rechts)	Mostrar el panel a la izquierda (desactivado: a la derecha)	Afficher le panneau à gauche (désactivé : à droite)	Pokazuj panel po lewej stronie (wył: po prawej)	Приказуј панел лево (искљ: десно)	Показувати панель ліворуч (вимк: праворуч)
+app.effect	Entrance effect	Эффект появления	Einblendeffekt	Efecto de entrada	Effet d'entrée	Efekt pojawiania się	Ефекат појављивања	Ефект появи
+app.effect.hint	How the panel comes onto the screen	Как панель появляется на экране	Wie das Panel auf den Bildschirm kommt	Cómo aparece el panel en la pantalla	Comment le panneau apparaît à l'écran	Jak panel pojawia się na ekranie	Како се плоча појављује на екрану	Як панель з'являється на екрані
+app.effect.edge	Slide from the panel's side	Выезд со стороны панели	Von der Seite des Panels gleiten	Deslizar desde el lado del panel	Glisser depuis le côté du panneau	Wysuwanie ze strony panelu	Клизање са стране плоче	Виїзд зі сторони панелі
+app.effect.opposite	Slide from the opposite side	Выезд с противоположной стороны	Von der Gegenseite gleiten	Deslizar desde el lado opuesto	Glisser depuis le côté opposé	Wysuwanie z przeciwnej strony	Клизање са супротне стране	Виїзд з протилежної сторони
+app.effect.top	Slide from the top	Выезд сверху	Von oben gleiten	Deslizar desde arriba	Glisser depuis le haut	Wysuwanie z góry	Клизање одозго	Виїзд зверху
+app.effect.bottom	Slide from the bottom	Выезд снизу	Von unten gleiten	Deslizar desde abajo	Glisser depuis le bas	Wysuwanie z dołu	Клизање одоздо	Виїзд знизу
+app.effect.fade	Fade	Плавно	Einblenden	Fundido	Fondu	Zanikanie	Бледење	Плавно
+app.effect.pop	Pop	Увеличение	Aufpoppen	Aparecer	Zoom	Powiększenie	Увећање	Збільшення
+app.effect.none	None	Без эффекта	Keiner	Ninguno	Aucun	Brak	Без ефекта	Без ефекту
+app.autoClose	Close when idle	Закрывать при неактивности	Bei Inaktivität schließen	Cerrar por inactividad	Fermer si inactif	Zamknij przy bezczynności	Zatvori pri neaktivnosti	Закривати за неактивності
+app.autoClose.hint	Seconds without a key press or pointer movement before the panel closes and the app exits	Секунд без нажатий и движения указки до закрытия панели и выхода из приложения	Sekunden ohne Tastendruck oder Zeigerbewegung, bevor das Fenster schließt und die App verlassen wird	Segundos sin pulsar teclas ni mover el puntero antes de cerrar el panel y salir de la aplicación	Secondes sans touche ni mouvement du pointeur avant la fermeture du panneau et la sortie de l'application	Sekundy bez naciśnięcia klawisza i ruchu wskaźnika przed zamknięciem panelu i wyjściem z aplikacji	Sekunde bez pritiska tastera ili pomeranja pokazivača pre zatvaranja panela i izlaska iz aplikacije	Секунд без натискань і руху вказівника до закриття панелі та виходу із застосунку
+app.widgets	Widgets	Виджеты	Widgets	Widgets	Widgets	Widżety	Виџети	Віджети
+app.widgets.hint	Which sections the rail carries, and in what order	Какие разделы держит колонка и в каком порядке	Welche Abschnitte die Leiste trägt und in welcher Reihenfolge	Qué secciones lleva la columna, y en qué orden	Les sections que porte la colonne, et dans quel ordre	Które sekcje nosi kolumna i w jakiej kolejności	Које одељке колона носи и у ком реду	Які розділи несе колонка і в якому порядку
+widgets.title	Widgets	Виджеты	Widgets	Widgets	Widgets	Widżety	Виџети	Віджети
+widgets.sub	Which sections the rail carries, and in what order	Какие разделы держит колонка и в каком порядке	Welche Abschnitte die Leiste trägt und in welcher Reihenfolge	Qué secciones lleva la columna, y en qué orden	Les sections que porte la colonne, et dans quel ordre	Które sekcje nosi kolumna i w jakiej kolejności	Које одељке колона носи и у ком реду	Які розділи несе колонка і в якому порядку
+widgets.labels	Icon captions	Подписи иконок	Beschriftungen	Rótulos de los iconos	Légendes des icônes	Podpisy ikon	Натписи икона	Підписи піктограм
+widgets.labels.hint	Off — the rail carries the icons alone	Выключено — в колонке остаются только иконки	Aus — die Leiste trägt nur die Symbole	Apagado — la columna lleva solo los iconos	Désactivé — la colonne ne porte que les icônes	Wyłączone — kolumna nosi tylko ikony	Искључено — колона носи само иконе	Вимкнено — колонка несе лише піктограми
+widgets.hint.grab	OK — pick this section up	OK — взять этот раздел	OK — diesen Abschnitt aufnehmen	OK — tomar esta sección	OK — prendre cette section	OK — podnieś tę sekcję	OK — узми овај одељак	OK — узяти цей розділ
+widgets.pinned	cannot be changed	не может быть изменён	kann nicht geändert werden	no se puede cambiar	ne peut pas être modifié	nie może być zmieniony	не може се променити	не може бути змінений
+app.toasts	Notifications	Уведомления	Meldungen	Notificaciones	Notifications	Powiadomienia	Обавештења	Повідомлення
+app.toasts.hint	Where the balloon appears	Где появляются уведомления	Wo die Meldung erscheint	Dónde aparece el aviso	Où apparaît le message	Gdzie pojawia się komunikat	Где се обавештење појављује	Де з'являється повідомлення
+toasts.title	Notifications	Уведомления	Meldungen	Notificaciones	Notifications	Powiadomienia	Обавештења	Повідомлення
+toasts.sub	Where the balloon of a message appears	Где появляется сообщение приложения	Wo die Meldung der App erscheint	Dónde aparece el aviso de la aplicación	Où apparaît le message de l'application	Gdzie pojawia się komunikat aplikacji	Где се појављује обавештење апликације	Де з'являється повідомлення застосунку
+app.toastTop	At the top	Сверху	Oben	Arriba	En haut	U góry	Горе	Згори
+app.toastTop.hint	Off — the balloon appears at the bottom edge	Выключено — уведомления появляются у нижнего края	Aus — die Meldung erscheint an der unteren Kante	Apagado — el aviso aparece en el borde inferior	Désactivé — le message apparaît au bord inférieur	Wyłączone — komunikat pojawia się przy dolnej krawędzi	Искључено — обавештење се појављује при доњој ивици	Вимкнено — повідомлення з'являється біля нижнього краю
+app.toastAlign	Alignment	Выравнивание	Ausrichtung	Alineación	Alignement	Wyrównanie	Поравнање	Вирівнювання
+app.toastAlign.hint	Which side of that edge the balloon sits on	У какой стороны этого края появляется уведомление	An welcher Seite dieser Kante die Meldung sitzt	En qué lado de ese borde se coloca el aviso	De quel côté de ce bord le message se place	Po której stronie tej krawędzi siedzi komunikat	С које стране те ивице обавештење стоји	З якого боку цього краю сидить повідомлення
+align.left	Left	Слева	Links	Izquierda	Gauche	Lewo	Лево	Ліворуч
+align.center	Centre	Центр	Mitte	Centro	Centre	Środek	Средина	Центр
+align.right	Right	Справа	Rechts	Derecha	Droite	Prawo	Десно	Праворуч
+app.clock	Clock and date	Часы и дата	Uhr und Datum	Reloj y fecha	Horloge et date	Zegar i data	Сат и датум	Годинник і дата
+app.clock.hint	How the time and the date are written in the rail	Время и дата в колонке виджетов	Wie Zeit und Datum in der Leiste geschrieben sind	Cómo se escriben la hora y la fecha en la columna	Comment l'heure et la date sont écrites dans la colonne	Jak zapisane są godzina i data w kolumnie	Како су време и датум записани у колони	Як записані час і дата в колонці
+clock.title	Clock and date	Часы и дата	Uhr und Datum	Reloj y fecha	Horloge et date	Zegar i data	Сат и датум	Годинник і дата
+clock.sub	The time above the icons, the date below them	Время и дата в виджетах	Die Zeit über den Symbolen, das Datum darunter	La hora sobre los iconos, la fecha debajo	L'heure au-dessus des icônes, la date au-dessous	Godzina nad ikonami, data pod nimi	Време над иконама, датум под њима	Час над піктограмами, дата під ними
+app.timeFormat	Time format	Формат времени	Zeitformat	Formato de la hora	Format de l'heure	Format godziny	Формат времена	Формат часу
+app.timeFormat.hint	Clock at the top of the section column	Часы наверху колонки виджетов	Uhr oben in der Abschnittsspalte	Reloj en lo alto de la columna de secciones	Horloge en haut de la colonne des sections	Zegar na górze kolumny sekcji	Сат на врху колоне одељака	Годинник угорі колонки розділів
+app.dateFormat	Date format	Формат даты	Datumsformat	Formato de la fecha	Format de la date	Format daty	Формат датума	Формат дати
+app.dateFormat.hint	Date at the foot of the section column	Дата внизу колонки виджетов	Datum am Fuß der Abschnittsspalte	Fecha al pie de la columna de secciones	Date au pied de la colonne des sections	Data na dole kolumny sekcji	Датум на дну колоне одељака	Дата внизу колонки розділів
+app.clockColour	Clock in the accent colour	Цветные часы	Uhr in der Akzentfarbe	Reloj en el color de acento	Horloge en couleur d'accent	Zegar w kolorze akcentu	Сат у боји акцента	Годинник кольором акценту
+app.clockColour.hint	Off — the clock is written in the text colour	Выключено — часы записаны цветом текста	Aus — die Uhr steht in der Textfarbe	Apagado — el reloj va en el color del texto	Désactivé — l'horloge est de la couleur du texte	Wyłączone — zegar jest w kolorze tekstu	Искључено — сат је у боји текста	Вимкнено — годинник записано кольором тексту
+app.dateColour	Date in the accent colour	Цветная дата	Datum in der Akzentfarbe	Fecha en el color de acento	Date en couleur d'accent	Data w kolorze akcentu	Датум у боји акцента	Дата кольором акценту
+app.dateColour.hint	Off — the date is written in the text colour	Выключено — дата записана цветом текста	Aus — das Datum steht in der Textfarbe	Apagado — la fecha va en el color del texto	Désactivé — la date est de la couleur du texte	Wyłączone — data jest w kolorze tekstu	Искључено — датум је у боји текста	Вимкнено — дату записано кольором тексту
+app.clockBold	Bold type	Жирный шрифт	Fette Schrift	Letra negrita	Caractères gras	Pogrubiona czcionka	Подебљано писмо	Жирний шрифт
+app.clockBold.hint	Applies to the time and the date together	Относится и ко времени, и к дате	Gilt für Zeit und Datum zusammen	Se aplica a la hora y a la fecha juntas	S'applique à l'heure et à la date ensemble	Dotyczy godziny i daty razem	Односи се и на време и на датум	Стосується і часу, і дати
+app.clockSize	Clock size	Размер часов	Größe der Uhr	Tamaño del reloj	Taille de l'horloge	Rozmiar zegara	Величина сата	Розмір годинника
+app.dateSize	Date size	Размер даты	Größe des Datums	Tamaño de la fecha	Taille de la date	Rozmiar daty	Величина датума	Розмір дати
+months.short	Jan,Feb,Mar,Apr,May,Jun,Jul,Aug,Sep,Oct,Nov,Dec	янв,фев,мар,апр,май,июн,июл,авг,сен,окт,ноя,дек	Jan,Feb,Mär,Apr,Mai,Jun,Jul,Aug,Sep,Okt,Nov,Dez	ene,feb,mar,abr,may,jun,jul,ago,sep,oct,nov,dic	janv,févr,mars,avr,mai,juin,juil,août,sept,oct,nov,déc	sty,lut,mar,kwi,maj,cze,lip,sie,wrz,paź,lis,gru	јан,феб,мар,апр,мај,јун,јул,авг,сеп,окт,нов,дец	січ,лют,бер,кві,тра,чер,лип,сер,вер,жов,лис,гру
+months.long	January,February,March,April,May,June,July,August,September,October,November,December	января,февраля,марта,апреля,мая,июня,июля,августа,сентября,октября,ноября,декабря	Januar,Februar,März,April,Mai,Juni,Juli,August,September,Oktober,November,Dezember	enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre	janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre	stycznia,lutego,marca,kwietnia,maja,czerwca,lipca,sierpnia,września,października,listopada,grudnia	јануара,фебруара,марта,априла,маја,јуна,јула,августа,септембра,октобра,новембра,децембра	січня,лютого,березня,квітня,травня,червня,липня,серпня,вересня,жовтня,листопада,грудня
+days.short	Sun,Mon,Tue,Wed,Thu,Fri,Sat	Вс,Пн,Вт,Ср,Чт,Пт,Сб	So,Mo,Di,Mi,Do,Fr,Sa	dom,lun,mar,mié,jue,vie,sáb	dim,lun,mar,mer,jeu,ven,sam	nd,pn,wt,śr,cz,pt,sb	нед,пон,уто,сре,чет,пет,суб	Нд,Пн,Вт,Ср,Чт,Пт,Сб
+days.long	Sunday,Monday,Tuesday,Wednesday,Thursday,Friday,Saturday	Воскресенье,Понедельник,Вторник,Среда,Четверг,Пятница,Суббота	Sonntag,Montag,Dienstag,Mittwoch,Donnerstag,Freitag,Samstag	domingo,lunes,martes,miércoles,jueves,viernes,sábado	dimanche,lundi,mardi,mercredi,jeudi,vendredi,samedi	niedziela,poniedziałek,wtorek,środa,czwartek,piątek,sobota	недеља,понедељак,уторак,среда,четвртак,петак,субота	Неділя,Понеділок,Вівторок,Середа,Четвер,П'ятниця,Субота
+tweaks.appId	Application ID	ID приложения	Application ID	Application ID	Application ID	Application ID	Application ID	Application ID
+tweaks.switchAppId	Switch app ID	Сменить ID приложения	Switch app ID	Switch app ID	Switch app ID	Switch app ID	Switch app ID	Switch app ID
+tweaks.switchAppId.hint	Masquerade as another application	Маскировка под другое приложение	Masquerade as another application	Masquerade as another application	Masquerade as another application	Masquerade as another application	Masquerade as another application	Masquerade as another application
+tweaks.switchAppId.title	Switch app ID	Смена ID приложения	Switch app ID	Switch app ID	Switch app ID	Switch app ID	Switch app ID	Switch app ID
+tweaks.switchAppId.sub	Choose which application ID to use	Выберите ID приложения для использования	Choose which application ID to use	Choose which application ID to use	Choose which application ID to use	Choose which application ID to use	Choose which application ID to use	Choose which application ID to use
+tweaks.applyAppId	Apply	Применить	Apply	Apply	Apply	Apply	Apply	Apply
+tweaks.confirmSwitchAppId	Install application copy as {id}?	Установить копию приложения под именем {id}?	Install application copy as {id}?	Install application copy as {id}?	Install application copy as {id}?	Install application copy as {id}?	Install application copy as {id}?	Install application copy as {id}?
+app.info	Information	Информация	Information	Información	Informations	Informacje	Информације	Інформація
+app.about	About	О программе	Über	Acerca de	À propos	O programie	О програму	Про програму
+app.about.hint	The author, the project and the community	Автор, проект и сообщество	Der Autor, das Projekt und die Community	El autor, el proyecto y la comunidad	L'auteur, le projet et la communauté	Autor, projekt i społeczność	Аутор, пројекат и заједница	Автор, проєкт і спільнота
+app.reset	Reset app settings	Сбросить настройки	App-Einstellungen zurücksetzen	Restablecer los ajustes	Réinitialiser les réglages	Zeruj ustawienia aplikacji	Врати подешавања апликације	Скинути налаштування
+app.reset.hint	Back to the defaults; the TV itself is not touched	Вернуть значения по умолчанию; телевизор не затрагивается	Zurück zu den Vorgaben; der Fernseher bleibt unberührt	Vuelta a los valores por defecto; el televisor no se toca	Retour aux valeurs par défaut ; le téléviseur n'est pas touché	Powrót do domyślnych; telewizor pozostaje nietknięty	Назад на подразумевано; телевизор се не дира	Назад до типових; телевізор не змінюється
+app.confirmReset	Reset the settings of this app?	Сбросить настройки приложения?	Die Einstellungen dieser App zurücksetzen?	¿Restablecer los ajustes de esta aplicación?	Réinitialiser les réglages de cette application ?	Wyzerować ustawienia tej aplikacji?	Вратити подешавања ове апликације?	Скинути налаштування цього застосунку?
+about.title	About	О программе	Über	Acerca de	À propos	O programie	О програму	Про програму
+about.sub	Program information	Данные программы	Programminformationen	Información del programa	Informations du programme	Informacje o programie	Подаци о програму	Дані програми
+apps.launch	Launch Points	Launch Points	Launch Points					
+apps.refresh	Refresh	Обновить	Refresh					
+apps.refresh.hint	Reload the list from the system	Перезагрузить список из системы	Reload the list from the system					
+dialog.cancel	Cancel	Отмена	Abbrechen	Cancelar	Annuler	Anuluj	Одустани	Скасувати
+dialog.confirm	Confirm	Подтвердить	Bestätigen	Confirmar	Confirmer	Potwierdź	Потврди	Підтвердити
+hint.openSection	OK — open	OK — открыть	OK — öffnen	OK — abrir	OK — ouvrir	OK — otwórz	OK — отвори	OK — відкрити
+hint.editValue	◀ ▶ — value, OK — done	◀ ▶ — значение, OK — готово	◀ ▶ — Wert, OK — fertig	◀ ▶ — valor, OK — listo	◀ ▶ — valeur, OK — terminé	◀ ▶ — wartość, OK — gotowe	◀ ▶ — вредност, OK — готово	◀ ▶ — значення, OK — готово
+hint.moveWidget	▲ ▼ — move, ◀ ▶ — off / on, OK — drop	▲ ▼ — переставить, ◀ ▶ — выкл / вкл, OK — отпустить	▲ ▼ — bewegen, ◀ ▶ — aus / ein, OK — ablegen	▲ ▼ — mover, ◀ ▶ — apagar / encender, OK — soltar	▲ ▼ — déplacer, ◀ ▶ — désactiver / activer, OK — poser	▲ ▼ — przenieś, ◀ ▶ — wyłącz / włącz, OK — połóż	▲ ▼ — премести, ◀ ▶ — искључи / укључи, OK — остави	▲ ▼ — перенести, ◀ ▶ — вимк. / увімк., OK — покласти
+hint.pickOption	OK — select	OK — выбрать	OK — wählen	OK — elegir	OK — choisir	OK — wybierz	OK — изабери	OK — вибрати
+hint.changeValue	OK — change, ◀ — sections	OK — изменить, ◀ — разделы	OK — ändern, ◀ — Abschnitte	OK — cambiar, ◀ — secciones	OK — modifier, ◀ — sections	OK — zmień, ◀ — sekcje	OK — промени, ◀ — одељци	OK — змінити, ◀ — розділи
+hint.scroll	▲ ▼ — scroll	▲ ▼ — прокрутка	▲ ▼ — blättern	▲ ▼ — desplazar	▲ ▼ — défiler	▲ ▼ — przewijaj	▲ ▼ — померај	▲ ▼ — прокрутка
+hint.back	Back — back	Back — назад	Back — zurück	Back — atrás	Back — retour	Back — wstecz	Back — назад	Back — назад
+value.on	On	Вкл	Ein	Encendido	Activé	Włączone	Укључено	Увімкнено
+value.off	Off	Выкл	Aus	Apagado	Désactivé	Wyłączone	Искључено	Вимкнено
+value.empty	Empty	Пусто	Leer	Vacío	Vide	Puste	Празно	Порожньо
+value.unknown	unknown	unknown	unknown	unknown	unknown	unknown	unknown	unknown
+value.btOn	on	включён	ein	encendido	activé	włączony	укључен	увімкнено
+value.btOff	off	выключен	aus	apagado	désactivé	wyłączony	искључен	вимкнено
+value.btUnknown	unknown	неизвестно	unbekannt	desconocido	inconnu	nieznany	непознато	невідомо
+value.btNone	nothing connected	ничего не подключено	nichts verbunden	nada conectado	rien de connecté	nic nie połączone	ништа није повезано	нічого не підключено
+value.btCount	{n} paired, {c} connected	сопряжено {n}, подключено {c}	{n} gekoppelt, {c} verbunden	{n} emparejados, {c} conectados	{n} appairés, {c} connectés	{n} sparowanych, {c} połączonych	{n} упарено, {c} повезано	{n} спарено, {c} підключено
+value.netUp	connected	подключено	verbunden	conectado	connecté	połączona	повезано	підключено
+value.netDown	not connected	не подключено	nicht verbunden	sin conexión	non connecté	brak połączenia	није повезано	не підключено
+unit.day	d	д	T	d	j	d	д	д
+unit.hour	h	ч	Std	h	h	godz	ч	год
+unit.min	min	мин	Min	min	min	min	мин	хв
+toast.applied	Applied	Применено	Übernommen	Aplicado	Appliqué	Zastosowano	Примењено	Застосовано
+toast.failed	Request failed	Запрос не выполнен	Anfrage fehlgeschlagen	La petición falló	Requête échouée	Żądanie się nie udało	Захтев није успео	Запит не вдався
+toast.screenOff	Turning the panel off…	Выключаю экран…	Bildschirm wird ausgeschaltet…	Apagando la pantalla…	Extinction de l'écran…	Wyłączanie ekranu…	Искључивање екрана…	Вимкнення екрана…
+toast.energySavingSet	Energy saving mode applied	Режим энергосбережения применён	Energy saving mode applied	Energy saving mode applied	Energy saving mode applied	Energy saving mode applied	Energy saving mode applied	Energy saving mode applied
+toast.rebooting	Restarting the TV…	Перезагружаю телевизор…	Fernseher startet neu…	Reiniciando el televisor…	Redémarrage du téléviseur…	Ponowne uruchamianie telewizora…	Поново покретање телевизора…	Перезапуск телевізора…
+toast.poweringOff	Turning the TV off…	Выключаю телевизор…	Fernseher wird ausgeschaltet…	Apagando el televisor…	Extinction du téléviseur…	Wyłączanie telewizora…	Искључивање телевизора…	Вимкнення телевізора…
+toast.reset	Settings reset	Настройки сброшены	Einstellungen zurückgesetzt	Ajustes restablecidos	Réglages réinitialisés	Ustawienia wyzerowane	Подешавања враћена	Налаштування скинуто
+toast.needRoot	Root privileges required	Требуются права root	Root privileges required	Root privileges required	Root privileges required	Root privileges required	Root privileges required	Root privileges required
+toast.switchingAppId	Creating application clone…	Создаю клон приложения…	Switching app ID…	Switching app ID…	Switching app ID…	Switching app ID…	Switching app ID…	Switching app ID…
+toast.appIdSwitchedRebootNeeded	Done.	Завершено.	Done.	Done.	Done.	Done.	Done.	Done.
+toast.appIdFailed	App ID switch failed	Не удалось изменить ID приложения	App ID switch failed	App ID switch failed	App ID switch failed	App ID switch failed	App ID switch failed	App ID switch failed
+toast.appIdAlreadyCurrent	This ID is already in use	Этот ID уже используется	This ID is already in use	This ID is already in use	This ID is already in use	This ID is already in use	This ID is already in use	This ID is already in use
+toast.appExistsRemoveManually	This application is already installed. Remove it and try again.	Данное приложение установлено в системе. Удалите его и повторите попытку.	This application is already installed. Remove it and try again.	This application is already installed. Remove it and try again.	This application is already installed. Remove it and try again.	This application is already installed. Remove it and try again.	This application is already installed. Remove it and try again.	This application is already installed. Remove it and try again.
+toast.btConnecting	Connecting…	Подключаю…	Wird verbunden…	Conectando…	Connexion…	Łączenie…	Повезивање…	Підключення…
+toast.btDisconnecting	Disconnecting…	Отключаю…	Wird getrennt…	Desconectando…	Déconnexion…	Rozłączanie…	Прекидање везе…	Відключення…
+toast.btUpdated	List updated	Список обновлён	Liste aktualisiert	Lista actualizada	Liste actualisée	Lista odświeżona	Листа освежена	Список оновлено
+toast.btNone	No paired audio device	Сопряжённых аудиоустройств нет	Kein gekoppeltes Audiogerät	Ningún dispositivo de audio emparejado	Aucun appareil audio appairé	Brak sparowanego urządzenia audio	Нема упареног аудио уређаја	Немає спареного аудіопристрою
+toast.btFailed	The device list could not be read	Список устройств прочитать не удалось	Die Geräteliste konnte nicht gelesen werden	No se pudo leer la lista de dispositivos	La liste des appareils n'a pas pu être lue	Nie udało się wczytać listy urządzeń	Листа уређаја није могла да се прочита	Не вдалося прочитати список пристроїв
+info.platform	Platform	Платформа	Plattform	Plataforma	Plateforme	Platforma	Платформа	Платформа
+info.os	OS	ОС	OS	SO	OS	System	ОС	ОС
+info.osRelease	OS release	Версия ОС	OS-Version	Versión del SO	Version de l'OS	Wydanie systemu	Издање ОС-а	Випуск ОС
+info.osBuild	Build	Сборка	Build	Compilación	Build	Kompilacja	Билд	Збірка
+info.kernel	Kernel	Ядро	Kernel	Núcleo	Noyau	Jądro	Кернел	Ядро
+info.uptime	Uptime	Время работы	Laufzeit	Tiempo encendido	Temps de marche	Czas pracy	Време рада	Час роботи
+info.model	Model	Модель	Modell	Modelo	Modèle	Model	Модел	Модель
+info.serial	Serial number	Серийный номер	Seriennummer	Número de serie	Numéro de série	Numer seryjny	Серијски број	Серійний номер
+info.firmware	Firmware	Прошивка	Firmware	Firmware	Micrologiciel	Oprogramowanie	Фирмвер	Прошивка
+info.resolution	Resolution	Разрешение	Auflösung	Resolución	Résolution	Rozdzielczość	Резолуција	Роздільність
+info.btAdapter	Adapter	Адаптер	Adapter	Adaptador	Adaptateur	Adapter	Адаптер	Адаптер
+info.btDevices	Devices	Устройства	Geräte	Dispositivos	Appareils	Urządzenia	Уређаји	Пристрої
+info.wifi	Wi-Fi	Wi-Fi	Wi-Fi	Wi-Fi	Wi-Fi	Wi-Fi	Wi-Fi	Wi-Fi
+info.wifiIp	Wi-Fi address	Адрес Wi-Fi	Wi-Fi-Adresse	Dirección Wi-Fi	Adresse Wi-Fi	Adres Wi-Fi	Wi-Fi адреса	Адреса Wi-Fi
+info.wifiMac	Wi-Fi MAC	MAC Wi-Fi	Wi-Fi-MAC	MAC Wi-Fi	MAC Wi-Fi	MAC Wi-Fi	Wi-Fi MAC	MAC Wi-Fi
+info.ethernet	Ethernet	Ethernet	Ethernet	Ethernet	Ethernet	Ethernet	Ethernet	Ethernet
+info.ethernetIp	Ethernet address	Адрес Ethernet	Ethernet-Adresse	Dirección Ethernet	Adresse Ethernet	Adres Ethernet	Ethernet адреса	Адреса Ethernet
+info.ethernetMac	Ethernet MAC	MAC Ethernet	Ethernet-MAC	MAC Ethernet	MAC Ethernet	MAC Ethernet	Ethernet MAC	MAC Ethernet
+info.btMac	Bluetooth MAC	MAC Bluetooth	Bluetooth-MAC	MAC Bluetooth	MAC Bluetooth	MAC Bluetooth	Bluetooth MAC	MAC Bluetooth
+info.storageMount	Partition	Раздел	Partition	Partición	Partition	Partycja	Партиција	Розділ
+info.storageSize	Size	Размер	Größe	Tamaño	Taille	Rozmiar	Величина	Розмір
+info.storageUsed	Used	Занято	Belegt	Usado	Utilisé	Zajęte	Заузето	Зайнято
+info.storageFree	Free	Свободно	Frei	Libre	Libre	Wolne	Слободно	Вільно
+info.app	Application	Приложение	Anwendung	Aplicación	Application	Aplikacja	Апликација	Застосунок
+info.version	Version	Версия	Version	Versión	Version	Wersja	Верзија	Версія
+lang.auto	TV settings	Настройки ТВ	TV-Einstellungen	Ajustes del TV	Paramètres du téléviseur	Ustawienia telewizora	Подешавања ТВ-а	Налаштування ТВ
+app.height	Window height	Высота окна	Fensterhöhe	Altura de la ventana	Hauteur de la fenêtre	Wysokość okna	Висина прозора	Висота вікна
+app.height.hint	How tall the panel is; no shorter than the rail needs	Высота панели; не меньше, чем нужно колонке	Wie hoch das Panel ist; nicht niedriger, als die Leiste braucht	Altura del panel; no menor de lo que necesita la columna	Hauteur du panneau ; pas moins que ce qu'exige la colonne	Wysokość panelu; nie mniejsza, niż potrzebuje kolumna	Висина панела; не мања него што треба колони	Висота панелі; не менша, ніж потрібно колонці
+app.offsetY	Offset from the top	Отступ сверху	Abstand von oben	Distancia desde arriba	Décalage depuis le haut	Odstęp od góry	Одмак од врха	Відступ згори
+app.offsetY.hint	How far the panel stands below the top of the screen	Насколько панель опущена от верхнего края экрана	Wie weit das Panel unter dem oberen Bildschirmrand steht	A qué distancia del borde superior de la pantalla está el panel	Distance entre le panneau et le haut de l'écran	Jak daleko panel stoi od górnej krawędzi ekranu	Колико је панел испод горње ивице екрана	Наскільки панель опущена від верхнього краю екрана
+tweaks.applyAppId.hint	Installs a copy of this app under the chosen ID; needs root	Устанавливает копию приложения под выбранным ID; нужен root	Installiert eine Kopie dieser App unter der gewählten ID; braucht root	Instala una copia de esta app con el ID elegido; requiere root	Installe une copie de cette app sous l'ID choisi ; nécessite root	Instaluje kopię tej aplikacji pod wybranym ID; wymaga roota	Инсталира копију ове апликације под изабраним ID-ом; потребан је root	Встановлює копію цього застосунку під вибраним ID; потрібен root
+info.simulator	simulator (dev)	симулятор (dev)	Simulator (dev)	simulador (dev)	simulateur (dev)	symulator (dev)	симулатор (dev)	симулятор (dev)

@@ -8,26 +8,23 @@ on:
 permissions:
   contents: read
 
+# A newer push to the same branch or pull request makes the older run pointless.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   check:
+    name: make check
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-
-      # JS syntax, manifests, version consistency, i18n, guard checks.
-      - name: Lint
-        run: make lint
-
-      # Builds the package in the ares container; the version is left alone.
-      - name: Build the .ipk
-        run: make build
-
-      - name: Upload the .ipk
-        uses: actions/upload-artifact@v4
+      - uses: actions/checkout@v7
+      # The build image (webosbrew NDK, Rust, SDL dev libraries), SDL-webOS, then rustfmt, clippy,
+      # the unit tests, the ARM binary and the ipk, all in Docker.
+      - name: Lint, tests, ARM build, ipk
+        run: make check
+      - uses: actions/upload-artifact@v7
         with:
           name: webocu.settings-ipk
           path: dist/*.ipk
           if-no-files-found: error
-
-# The headless smoke test (make smoke) is not run here yet: it has known
-# failures. Enable it as a further step once make smoke is green.

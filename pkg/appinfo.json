@@ -1,0 +1,16 @@
+{
+  "id": "webocu.settings",
+  "version": "@VERSION@",
+  "vendor": "etix",
+  "type": "native",
+  "main": "webocu-settings",
+  "title": "WebOCU Settings",
+  "appDescription": "WebOS Custom UI Settings",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png",
+  "iconColor": "#303030",
+  "defaultWindowType": "popup",
+  "transparent": true,
+  "noSplashOnLaunch": true,
+  "spinnerOnLaunch": false
+}

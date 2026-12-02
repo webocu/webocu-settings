@@ -14,7 +14,7 @@ body:
     attributes:
       label: App version
       description: Settings widget → About, or the release you installed.
-      placeholder: "0.3.2"
+      placeholder: "0.4.1"
     validations:
       required: true
   - type: input
@@ -30,14 +30,12 @@ body:
       label: How is the app installed
       options:
         - Developer Mode
-        - Rooted (webosbrew), helper service elevated to root
-        - Rooted (webosbrew), helper service without root
-        - Desktop browser (make dev)
+        - Rooted (webosbrew / Homebrew Channel)
     validations:
       required: true
   - type: textarea
     id: logs
     attributes:
       label: Logs
-      description: Console output or the relevant lines of the TV log. Remove addresses, keys and passwords first.
+      description: The app's log (`make tv-log TV=<ip>`, or `/tmp/webocu-settings.log` in the app's jail). Remove addresses, keys and passwords first.
       render: text

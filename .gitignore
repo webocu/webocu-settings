@@ -1,22 +1,19 @@
-# temporary: build stage (make clean)
-build/
-
-# temporary: screenshots and test artefacts (make clean)
-# Keep test/shots directory but ignore contents
-test/*
-!test/shots/
-test/shots/*
-!test/shots/.gitkeep
-
-# packaged ipk (make distclean)
-dist/
+# Build output (make clean / distclean / purge)
+/target/
+/build/
+/dist/
+# The TV's apps, icons and fonts for the simulator (make tv-fixtures)
+/fixtures/
 
 # misc
 .DS_Store
 Thumbs.db
 *.log
-node_modules/
 
-# IDEs
+# Editors and assistants
 .vscode
 .idea
+.claude
+.cursor
+CLAUDE.md
+AGENT*.md
