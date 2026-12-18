@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- `make tv-add TV=<address>` binds the TV once: its address and root's password are kept in an
+  ares-setup-device profile, in the project's own Docker volume. The `tv-*` targets need no `TV=`
+  after that. `make tv-list` and `make tv-remove` show and forget bound TVs.
+
+### Fixed
+
+- `make tv-info`, `tv-close`, `tv-launch`, `tv-key`, `tv-shot` and `tv-uninstall` ended without an
+  error when the login to the TV failed.
+
 ## [0.4.1] - 2026-12-02
 
 WebOCU Settings is now a native webOS app, written in Rust and drawn with SDL2 on the TV's GPU, under

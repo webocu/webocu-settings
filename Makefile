@@ -6,8 +6,9 @@
 #  make build                desktop binary + TV binary + ipk -> dist/
 #  make check                lint + tests + ARM build + ipk
 #  make shot KEYS="R O"      simulator screenshot -> build/shot.png (no TV)
-#  make deploy TV=ip         install + launch on the TV
-#  make tv-info TV=ip        what the TV has (read only)
+#  make tv-add TV=ip         bind the TV once (asks for root's password), then no TV= is needed
+#  make deploy               install + launch on the TV
+#  make tv-info              what the TV has (read only)
 #  make clean | distclean | purge
 #
 #  Where things are:
@@ -16,8 +17,11 @@
 #    build/         SDL-webOS (sdl, sdl-src, sdl-build), the crate cache (cargo), the package
 #                   staging (pkg), the TV's known_hosts, screenshots and logs
 #    fixtures/      the TV's fonts for the simulator (make tv-fixtures)
+#    the Docker volume webocu-settings-home   the bound TV: ares-setup-device's profile, the password
+#                   with it ($HOME of the TV targets; make purge removes it)
 #
-#  Variables: TV=<address> TV_USER=root TV_PORT=22 TV_PASS=<password, else ~/.ssh keys>
+#  Variables: TV_NAME=tv (the bound TV to use)  TV=<address> TV_PASS=<password>, which work without
+#             tv-add as well  TV_USER=root TV_PORT=22 (tv-add)
 #             KEYS, PREFS, NOROOT=1 (shot, sim)  K (tv-key)  WT (tv-probe)
 # =============================================================================
 
@@ -41,11 +45,17 @@ UID_GID  := $(shell id -u):$(shell id -g)
 TTY      := $(shell [ -t 0 ] && echo -it)
 NDK      := /opt/arm-webos-linux-gnueabi_sdk-buildroot
 
-# The TV. TV_PASS (optional) is handed to sshpass through the environment, never the command line.
+# The TV. make tv-add binds it once: ares-setup-device keeps its address, user, port and password in
+# this project's own volume, VOL_HOME, which the TV targets mount as $HOME and tools/tv.sh reads.
+# TV= (an address that is not bound) and TV_PASS= still work on their own; TV_PASS is handed to
+# sshpass through the environment, never the command line.
 TV       ?=
+TV_NAME  ?=
 TV_USER  ?= root
 TV_PORT  ?= 22
 TV_PASS  ?=
+VOL_HOME ?= webocu-settings-home
+DEVICE    = $(or $(TV_NAME),tv)
 JAIL_LOG := /var/palm/jail/$(APP_ID)/tmp/$(BIN).log
 
 # Target options.
@@ -57,13 +67,15 @@ WT       ?= popup
 
 # A command in the build container, as the host user, with the repo at the same path. The host's
 # ~/.ssh and passwd are mounted read only so ssh finds the user and the keys; the known hosts live
-# in build/.
+# in build/. $HOME is /tmp, and VOL_HOME for the TV targets (TV_TARGETS, below).
+HOME_IN    := /tmp
+HOME_MOUNT :=
 RUN = docker run --rm $(TTY) $(EXTRA) --user $(UID_GID) \
 	-v $(ROOT):$(ROOT) -w $(ROOT) \
-	-e CARGO_HOME=$(ROOT)/build/cargo -e HOME=/tmp \
+	-e CARGO_HOME=$(ROOT)/build/cargo -e HOME=$(HOME_IN) $(HOME_MOUNT) \
 	-v /etc/passwd:/etc/passwd:ro -v /etc/group:/etc/group:ro \
 	$(if $(wildcard $(HOME)/.ssh),-v $(HOME)/.ssh:$(HOME)/.ssh:ro) \
-	-e TV=$(TV) -e TV_USER=$(TV_USER) -e TV_PORT=$(TV_PORT) $(if $(TV_PASS),-e SSHPASS) \
+	-e TV=$(TV) -e TV_NAME=$(TV_NAME) -e TV_USER=$(TV_USER) -e TV_PORT=$(TV_PORT) $(if $(TV_PASS),-e SSHPASS) \
 	-e APP_ID=$(APP_ID) -e BIN=$(BIN) \
 	$(IMAGE)
 export SSHPASS = $(TV_PASS)
@@ -81,8 +93,8 @@ READELF = $(NDK)/bin/arm-webos-linux-gnueabi-readelf
 SIM_ARGS = --sim $(if $(wildcard fixtures/fs),fixtures,sample) $(if $(NOROOT),--noroot)
 
 .PHONY: arm build check clean deploy distclean fmt glyphs help host image ipk lint purge sdl shell \
-	shot sim test tv-close tv-fixtures tv-info tv-install tv-key tv-launch tv-log tv-probe \
-	tv-shot tv-uninstall
+	shot sim test tv-add tv-close tv-fixtures tv-home tv-info tv-install tv-key tv-launch tv-list tv-log \
+	tv-probe tv-remove tv-shot tv-uninstall
 
 help: ## this list
 	@grep -hE '^(# --- |[a-z][a-zA-Z0-9_-]*:.*## )' $(MAKEFILE_LIST) | awk -F':.*## ' \
@@ -151,57 +163,63 @@ glyphs: | $(STAMPS)/image ## re-render assets/icon-*.png from assets/svg (80px, 
 	$(RUN) sh tools/glyphs.sh
 
 # --- TV ----------------------------------------------------------------------------------------
-# Over ssh as TV_USER (tools/tv.sh). tv-fixtures, tv-info and tv-log only read; the others change
+# Over ssh as TV_USER (tools/tv.sh), to the TV bound with tv-add, or TV= and TV_PASS=. tv-fixtures,
+# tv-info and tv-log only read; tv-add, tv-list and tv-remove only touch VOL_HOME; the others change
 # the TV.
 
-define need_tv
-	@[ -n "$(TV)" ] || { echo "Set TV=<address> (and TV_PASS=... if the TV has no key of yours)"; exit 1; }
-endef
+TV_TARGETS := deploy tv-add tv-close tv-fixtures tv-info tv-install tv-key tv-launch tv-list tv-log \
+	tv-probe tv-remove tv-shot tv-uninstall
+$(TV_TARGETS): private HOME_IN := /home/tv
+$(TV_TARGETS): private HOME_MOUNT := -v $(VOL_HOME):/home/tv
 
-deploy: ipk ## build, close, install + launch the ipk
-	$(need_tv)
+# A new volume belongs to root: hand it to the host user.
+tv-home: | $(STAMPS)/image
+	@docker run --rm -v $(VOL_HOME):/v $(IMAGE) sh -c 'chown $(UID_GID) /v && chmod 700 /v'
+
+tv-add: | tv-home ## bind the TV once: TV=<address> [TV_NAME=tv TV_USER=root TV_PORT=22], asks for the password
+	@[ -n "$(TV)" ] || { echo "usage: make tv-add TV=<address> [TV_NAME=tv] [TV_USER=root] [TV_PORT=22]" >&2; exit 2; }
+	$(RUN) env TV_NAME=$(DEVICE) sh tools/tv.sh bind
+	$(RUN) env TV_NAME=$(DEVICE) sh tools/tv.sh check
+
+tv-list: | tv-home ## the bound TVs (no passwords)
+	$(RUN) ares-setup-device --list
+
+tv-remove: | tv-home ## forget a bound TV, TV_NAME=<name> (default tv); the TV itself is not touched
+	$(RUN) ares-setup-device --remove $(DEVICE)
+
+deploy: ipk | tv-home ## build, close, install + launch the ipk
 	$(RUN) sh tools/tv.sh install $(IPK) build/pkg/$(APP_ID)/$(BIN)
 	$(RUN) sh tools/tv.sh launch '{}'
 
-tv-close: | $(STAMPS)/image ## close the app
-	$(need_tv)
+tv-close: | tv-home ## close the app
 	$(RUN) sh tools/tv.sh close
 
-tv-fixtures: | $(STAMPS)/image ## LG's fonts -> fixtures/ for the simulator (read only)
-	$(need_tv)
+tv-fixtures: | tv-home ## LG's fonts -> fixtures/ for the simulator (read only)
 	$(RUN) sh tools/tv.sh fixtures
 
-tv-info: | $(STAMPS)/image ## what the TV has: firmware, fonts, libraries, jail, app manager (read only)
-	$(need_tv)
+tv-info: | tv-home ## what the TV has: firmware, fonts, libraries, jail, app manager (read only)
 	$(RUN) sh tools/tv.sh info
 
-tv-install: | $(STAMPS)/image ## install the ipk in dist/ without building
-	$(need_tv)
+tv-install: | tv-home ## install the ipk in dist/ without building
 	$(RUN) sh tools/tv.sh install $(IPK) build/pkg/$(APP_ID)/$(BIN)
 
-tv-key: | $(STAMPS)/image ## press a remote key K=UP|DOWN|LEFT|RIGHT|ENTER|BACK
-	$(need_tv)
+tv-key: | tv-home ## press a remote key K=UP|DOWN|LEFT|RIGHT|ENTER|BACK
 	$(RUN) sh tools/tv.sh key $(K)
 
-tv-launch: | $(STAMPS)/image ## start the app, or bring the running one back (relaunch)
-	$(need_tv)
+tv-launch: | tv-home ## start the app, or bring the running one back (relaunch)
 	$(RUN) sh tools/tv.sh launch '{}'
 
-tv-log: | $(STAMPS)/image ## the app's log and the last clone's on the TV (read only)
-	$(need_tv)
+tv-log: | tv-home ## the app's log and the last clone's on the TV (read only)
 	$(RUN) sh tools/tv.sh log $(JAIL_LOG)
 
-tv-probe: | $(STAMPS)/image ## close, then start with the probe log and window type WT=popup|overlay|card
-	$(need_tv)
+tv-probe: | tv-home ## close, then start with the probe log and window type WT=popup|overlay|card
 	$(RUN) sh tools/tv.sh close
 	$(RUN) sh tools/tv.sh launch '{"probe":true,"windowType":"$(WT)"}'
 
-tv-shot: | $(STAMPS)/image ## screenshot of the TV -> build/tv.jpg (writes a file in the TV's /tmp)
-	$(need_tv)
+tv-shot: | tv-home ## screenshot of the TV -> build/tv.jpg (writes a file in the TV's /tmp)
 	$(RUN) sh tools/tv.sh shot build/tv.jpg
 
-tv-uninstall: | $(STAMPS)/image ## remove the app from the TV (APP_ID=<id> for a copy)
-	$(need_tv)
+tv-uninstall: | tv-home ## remove the app from the TV (APP_ID=<id> for a copy)
 	$(RUN) sh tools/tv.sh uninstall
 
 # --- cleaning ----------------------------------------------------------------------------------
@@ -214,6 +232,7 @@ clean: ## remove target/, dist/, build/pkg and build/'s loose files (keeps SDL, 
 distclean: clean ## also all of build/ (SDL-webOS and the crate cache are rebuilt on the next make)
 	$(ASROOT) rm -rf build
 
-purge: distclean ## also fixtures/ and the Docker image
+purge: distclean ## also fixtures/, the Docker image and the bound TV (the volume VOL_HOME)
 	$(ASROOT) rm -rf fixtures
 	-docker image rm $(IMAGE)
+	-docker volume rm $(VOL_HOME)

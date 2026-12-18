@@ -15,7 +15,7 @@ make clean | distclean | purge
 The image `webocu-settings-build:1` is the dock's image with busybox on top (the layers before
 it are the same, so Docker reuses them). The simulator plays a TV: the settings, two paired devices and
 the system's figures are made up; `NOROOT=1` (`--noroot`) plays one without root, where every change is
-refused and the toast says so. `make tv-fixtures TV=…` pulls the TV's LG Smart UI fonts into
+refused and the toast says so. `make tv-fixtures` pulls the TV's LG Smart UI fonts into
 `fixtures/` (read only), so the simulator draws with them.
 
 `make shot` keys: `U D L R` arrows, `O` OK, `B` Back, `Y` yellow, `W` wait for the TV's answers,

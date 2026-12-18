@@ -2,18 +2,24 @@
 # Everything this project does on the TV, over ssh as root. Runs in the build container (the
 # Makefile's deploy and tv-* targets).
 #
-#   read only:        info | log <path> | fixtures (the fonts)
+#   read only:        info | log <path> | fixtures (the fonts) | check
 #   changes the TV:   install <ipk> <binary> | launch <params-json> | close | shot <out> | key <KEY> | uninstall
+#   the binding:      bind (make tv-add: TV, TV_USER, TV_PORT as given, as TV_NAME; asks for the
+#                     password)
 #
-# TV, TV_USER, TV_PORT, APP_ID, BIN come from the environment; SSHPASS (optional) is a password for
-# sshpass, otherwise the keys in ~/.ssh are used.
+# The TV is the one bound with make tv-add: ares-setup-device's profile in $HOME, which the Makefile
+# mounts from the project's volume. TV_NAME picks a bound TV by name; else TV picks one by address;
+# else the last one added is used. It gives the address, user, port and password. TV, TV_USER,
+# TV_PORT and SSHPASS (a password for sshpass) from the environment work without a binding, and
+# SSHPASS wins over the stored password. Without any password the keys in ~/.ssh are used. APP_ID
+# and BIN come from the environment.
 #
 # luna-send on this firmware writes nothing into a pipe over ssh, so
 # a call whose reply we read goes through a terminal (-tt) and loses the carriage returns after.
 # Every luna-send gets </dev/null as well (over ssh it waits on stdin otherwise).
 set -eu
 
-: "${TV:?TV is not set}"
+TV=${TV:-}
 TV_USER=${TV_USER:-root}
 TV_PORT=${TV_PORT:-22}
 APP_ID=${APP_ID:-webocu.settings}
@@ -22,6 +28,94 @@ APP_DIR=/media/developer/apps/usr/palm/applications/$APP_ID
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
 mkdir -p "$ROOT/build"
 SSH_OPTS="-o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=$ROOT/build/known_hosts -o LogLevel=ERROR -o ConnectTimeout=10"
+
+cmd=${1:-}
+[ $# -gt 0 ] && shift
+PROFILE=${HOME:-/tmp}/.webos/ose/novacom-devices.json
+
+if [ "$cmd" = bind ]; then
+    # make tv-add. The password is asked for first, without an echo, so that Ctrl-C leaves the old
+    # binding as it was. Then the device is added again (a second tv-add replaces it), and the
+    # password goes into its entry of the profile through stdin, never on a command line. An empty
+    # one stores none: the keys in ~/.ssh then.
+    name=${TV_NAME:-tv}
+    [ -n "$TV" ] || { echo "usage: make tv-add TV=<address> [TV_NAME=tv] [TV_USER=root] [TV_PORT=22]" >&2; exit 2; }
+    printf 'password for %s@%s (empty: the keys in ~/.ssh): ' "$TV_USER" "$TV" >&2
+    trap 'stty echo 2>/dev/null; echo >&2; exit 130' INT TERM
+    stty -echo 2>/dev/null || true
+    pw=
+    IFS= read -r pw || true
+    stty echo 2>/dev/null || true
+    trap - INT TERM
+    echo >&2
+    ares-setup-device --remove "$name" >/dev/null 2>&1 || true
+    ares-setup-device --add "$name" \
+        -i "{\"host\":\"$TV\",\"port\":$TV_PORT,\"username\":\"$TV_USER\",\"default\":true}" >/dev/null
+    if [ -z "$pw" ]; then
+        echo "bound $name: $TV_USER@$TV:$TV_PORT, no password (the keys in ~/.ssh)"
+        exit 0
+    fi
+    printf '%s' "$pw" | python3 -I -c '
+import json, os, sys
+path, name = sys.argv[1], sys.argv[2]
+with open(path) as f:
+    devices = json.load(f)
+found = [d for d in devices if isinstance(d, dict) and d.get("name") == name]
+if not found:
+    sys.exit(f"{name} is not in {path}")
+for d in found:
+    d["password"] = sys.stdin.read()
+new = path + ".new"
+with os.fdopen(os.open(new, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600), "w") as f:
+    json.dump(devices, f, indent=2)
+os.replace(new, path)
+' "$PROFILE" "$name"
+    echo "bound $name: $TV_USER@$TV:$TV_PORT, with its password"
+    exit 0
+fi
+
+# The bound TV, as shell assignments (quoted; nothing is shown). Prints nothing when none matches.
+DEVICE=
+bound() {
+    python3 -I - "$PROFILE" <<'EOF'
+import json, os, shlex, sys
+try:
+    with open(sys.argv[1]) as f:
+        devices = [d for d in json.load(f) if isinstance(d, dict)]
+except (OSError, ValueError, TypeError):
+    sys.exit()
+name, host = os.environ.get("TV_NAME", ""), os.environ.get("TV", "")
+if name:
+    found = [d for d in devices if d.get("name") == name]
+    if not found:
+        print(f"no TV named {name} is bound (make tv-list)", file=sys.stderr)
+elif host:
+    found = [d for d in devices if d.get("host") == host]
+else:
+    found = [d for d in devices if d.get("default")] or devices
+if found:
+    # ares-setup-device appends, and leaves the older ones marked default too: the last one wins.
+    d = found[-1]
+    out = {"DEVICE": d.get("name", ""), "TV": d.get("host", ""),
+           "TV_USER": d.get("username") or "root", "TV_PORT": d.get("port") or 22}
+    if not os.environ.get("SSHPASS") and d.get("password"):
+        out["SSHPASS"] = d["password"]
+    for k, v in out.items():
+        print(f"{k}={shlex.quote(str(v))}")
+EOF
+}
+if [ -f "$PROFILE" ]; then
+    eval "$(bound)"
+fi
+if [ -z "$TV" ]; then
+    echo "No TV: bind it once with make tv-add TV=<address> (or give TV=... TV_PASS=...)" >&2
+    exit 1
+fi
+if [ -n "${SSHPASS:-}" ]; then
+    export SSHPASS
+elif [ -n "$DEVICE" ]; then
+    echo "note: no password is stored for $DEVICE, so ssh tries the keys in ~/.ssh, then asks" >&2
+fi
 
 tv() {   # a plain session: binary-safe stdin/stdout
     if [ -n "${SSHPASS:-}" ]; then
@@ -33,20 +127,29 @@ tv() {   # a plain session: binary-safe stdin/stdout
     fi
 }
 
-tvt() {  # with a terminal, for luna-send replies
+tvtt() {
     if [ -n "${SSHPASS:-}" ]; then
         # shellcheck disable=SC2086
-        sshpass -e ssh -tt $SSH_OPTS -p "$TV_PORT" "$TV_USER@$TV" "$@" | tr -d '\r'
+        sshpass -e ssh -tt $SSH_OPTS -p "$TV_PORT" "$TV_USER@$TV" "$@"
     else
         # shellcheck disable=SC2086
-        ssh -tt $SSH_OPTS -p "$TV_PORT" "$TV_USER@$TV" "$@" | tr -d '\r'
+        ssh -tt $SSH_OPTS -p "$TV_PORT" "$TV_USER@$TV" "$@"
     fi
+}
+
+tvt() {  # with a terminal, for luna-send replies, without the carriage returns
+    # A pipe returns tr's status, so ssh's comes back on fd 3. Only a failed login fails here (ssh's
+    # 255, sshpass's 5 and 6): what the commands on the TV return was never looked at.
+    { st=$( { { rc=0; tvtt "$@" || rc=$?; echo "$rc" >&3; } | tr -d '\r' >&4; } 3>&1 ); } 4>&1
+    case $st in
+    255) return 255 ;;
+    5) [ -z "${SSHPASS:-}" ] || { echo "the TV refused the password: make tv-add TV=$TV again" >&2; return 5; } ;;
+    6) [ -z "${SSHPASS:-}" ] || { echo "the TV's host key is unknown (build/known_hosts)" >&2; return 6; } ;;
+    esac
 }
 
 luna() { tvt "luna-send -n 1 '$1' '$2' </dev/null"; }
 
-cmd=${1:-}
-[ $# -gt 0 ] && shift
 case "$cmd" in
 info)
     # Read only: files, /proc and luna queries that only read.
@@ -146,8 +249,17 @@ uninstall)
     luna luna://com.webos.appInstallService/dev/remove "{\"id\":\"$APP_ID\"}"
     echo
     ;;
+check)
+    # Read only: a login and nothing else. The first one records the TV's key in build/known_hosts.
+    if tv true; then
+        echo "ok: $TV_USER@$TV:$TV_PORT${DEVICE:+ ($DEVICE)}"
+    else
+        echo "no login to $TV_USER@$TV:$TV_PORT (a new address or password: make tv-add again)" >&2
+        exit 1
+    fi
+    ;;
 *)
-    echo "usage: $0 info|log|fixtures|install|launch|close|shot|key|uninstall" >&2
+    echo "usage: $0 info|log|fixtures|check|install|launch|close|shot|key|uninstall|bind" >&2
     exit 2
     ;;
 esac
